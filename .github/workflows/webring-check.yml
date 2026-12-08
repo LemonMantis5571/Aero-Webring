@@ -1,0 +1,33 @@
+name: Webring Validation & Health Check
+
+on:
+  pull_request:
+    paths:
+      - 'public/webring.json'
+  push:
+    branches: [main]
+    paths:
+      - 'public/webring.json'
+  schedule:
+    # Weekly Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  validate-webring:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate public/webring.json schema
+        run: node scripts/check-webring.mjs
+
+      - name: Check member site reachability (scheduled / manual / PR)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        run: node scripts/check-webring.mjs --live

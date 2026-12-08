@@ -12,6 +12,12 @@
         "variant": "primary"
       },
       {
+        "label": "Surf Webring 🌐",
+        "href": "#webring",
+        "external": false,
+        "variant": "alt"
+      },
+      {
         "label": "My Projects",
         "href": "#projects",
         "external": false,
@@ -27,6 +33,20 @@
     "tickerPrimary": "★ ようこそ！ ★ Welcome! ★ LemonMantis5571 ★ ポケモン ★ 東方 ★ ゲーム ★ 音楽 ★ ようこそ！ ★ Welcome! ★ LemonMantis5571 ★ ポケモン ★ 東方 ★ ゲーム ★ 音楽 ★",
     "tickerSecondary": "♪ 好きなポケモン → ミエンシャオ & スイクン ♪ Mienshao & Suicune ♪ 好きなポケモン → ミエンシャオ & スイクン ♪ Mienshao & Suicune ♪",
     "footerTicker": "✿ ありがとう！ ✿ Thanks for visiting! ✿ サインしてね！ ✿ Sign the guestbook! ✿ ありがとう！ ✿ Thanks for visiting! ✿ サインしてね！ ✿ Sign the guestbook! ✿"
+  },
+  "desktop": {
+    "wallpapers": [
+      {
+        "id": "tropical",
+        "label": "Tropical Vista",
+        "src": "/wallpaper1.jpg"
+      },
+      {
+        "id": "horizon",
+        "label": "Aero Horizon",
+        "src": "/wallpaper2.jpg"
+      }
+    ]
   },
   "navigation": [
     {
@@ -55,13 +75,13 @@
       "external": false
     },
     {
-      "label": "Guestbook",
-      "href": "#guestbook",
+      "label": "Links",
+      "href": "#links",
       "external": false
     },
     {
-      "label": "Links",
-      "href": "#links",
+      "label": "Guestbook",
+      "href": "#guestbook",
       "external": false
     }
   ],
@@ -71,6 +91,11 @@
     "handle": "@LemonMantis5571",
     "avatarUrl": "https://avatars.githubusercontent.com/u/85099589?v=4",
     "intro": "Hey! Welcome to my site.",
+    "status": {
+      "mood": "✨ Glossy & Coding",
+      "now": "Building the Aero Webring & small-web widgets!",
+      "updated": "Now"
+    },
     "badges": [
       "🎮 Gamer",
       "⚡ Pokémon Trainer",
@@ -97,7 +122,14 @@
     "trackArtist": "Takeshi Abo",
     "audioSrc": "/LEASE.mp3",
     "pausedLabel": "Music Player Paused",
-    "playingLabelPrefix": "Now playing:"
+    "playingLabelPrefix": "Now playing:",
+    "playlist": [
+      {
+        "title": "Lease",
+        "artist": "Takeshi Abo",
+        "src": "/LEASE.mp3"
+      }
+    ]
   },
   "projects": {
     "windowTitle": "💻 github_projects.exe — Top Repos",
@@ -208,16 +240,29 @@
   "pokedex": {
     "windowTitle": "⚡ pokedex.exe — My Pokémon Team"
   },
+  "webring": {
+    "windowTitle": "🌐 webring.exe — Aero Webring Directory",
+    "siteSlug": "lemonmantis",
+    "dataUrl": "/webring.json",
+    "joinUrl": "https://github.com/LemonMantis5571/Aero-Webring/blob/main/public/webring.json",
+    "prUrl": "https://github.com/LemonMantis5571/Aero-Webring/compare",
+    "joinSteps": [
+      "Fork the Aero-Webring repo on GitHub.",
+      "Add your site object to public/webring.json with a unique slug.",
+      "Embed the <aero-webring> widget or 88×31 badge on your homepage.",
+      "Open a Pull Request — CI checks your entry automatically!"
+    ]
+  },
   "links": {
-    "windowTitle": "🔗 links.ini — Cool Sites",
-    "webringButtonShow": "Get Webring Badge 🌐",
-    "webringButtonHide": "Hide Webring Widget ✕",
-    "webringDescription": "Copy the HTML code below to link to this webring from your site!",
-    "webringCopyLabel": "Copy HTML Code 📋",
+    "windowTitle": "🔗 links.ini — Cool Sites & 88×31 Wall",
+    "webringButtonShow": "Get 88×31 Badge 🌐",
+    "webringButtonHide": "Hide Badge Code ✕",
+    "webringDescription": "Copy the 88×31 Aero Webring button HTML to link back from your site:",
+    "webringCopyLabel": "Copy 88×31 HTML 📋",
     "webringCopiedLabel": "Copied! ✅",
     "webringSourceLabel": "Source Code 💻",
     "webringSourceHref": "https://github.com/LemonMantis5571/Aero-Webring",
-    "webringCode": "<a href=\"https://lemonwebring.xyz\" target=\"_blank\"><img src=\"https://avatars.githubusercontent.com/u/85099589?v=4\" width=\"32\" height=\"32\" style=\"border-radius:50%; vertical-align:middle; margin-right:5px;\" /><span>Lemon Webring</span></a>",
+    "webringCode": "<a href=\"https://lemonwebring.xyz/#webring\" target=\"_blank\" rel=\"noopener\"><img src=\"https://lemonwebring.xyz/webring-badge-88x31.svg\" alt=\"Aero Webring\" width=\"88\" height=\"31\" /></a>",
     "items": [
       {
         "name": "Portfolio",
@@ -253,6 +298,61 @@
         "name": "PokeAPI",
         "url": "https://pokeapi.co/",
         "icon": "⚡"
+      },
+      {
+        "name": "IndieSeek",
+        "url": "https://indieseek.xyz/",
+        "icon": "🧭"
+      }
+    ],
+    "buttonWall": [
+      {
+        "label": "AERO WEBRING",
+        "url": "https://lemonwebring.xyz/#webring",
+        "img": "/webring-badge-88x31.svg",
+        "title": "Aero Webring 88×31 Badge"
+      },
+      {
+        "label": "7.CSS UI",
+        "sub": "WIN 7 GLASS",
+        "url": "https://khang-nd.github.io/7.css/",
+        "gradient": "linear-gradient(180deg, #e0f7ff 0%, #5bb8f5 50%, #247ec9 100%)"
+      },
+      {
+        "label": "NEOCITIES",
+        "sub": "INDIE WEB",
+        "url": "https://neocities.org/",
+        "gradient": "linear-gradient(180deg, #ffe7a8 0%, #f59e0b 55%, #d97706 100%)"
+      },
+      {
+        "label": "NEKOWEB",
+        "sub": "SMALL WEB",
+        "url": "https://nekoweb.org/",
+        "gradient": "linear-gradient(180deg, #d8f8ff 0%, #60a5fa 55%, #2563eb 100%)"
+      },
+      {
+        "label": "AERO ARCHIVE",
+        "sub": "2004–2013",
+        "url": "https://frutigeraeroarchive.org/",
+        "gradient": "linear-gradient(180deg, #d9fff0 0%, #34d399 52%, #059669 100%)"
+      },
+      {
+        "label": "MELONLAND",
+        "sub": "SURF CLUB",
+        "url": "https://forum.melonland.net/",
+        "gradient": "linear-gradient(180deg, #e7ffd9 0%, #65d46e 52%, #1d9a4c 100%)"
+      },
+      {
+        "label": "POKEAPI",
+        "sub": "SPRITES!",
+        "url": "https://pokeapi.co/",
+        "gradient": "linear-gradient(180deg, #fff4b8 0%, #facc15 52%, #ca8a04 100%)"
+      },
+      {
+        "label": "RSS READY",
+        "sub": "OPEN WEB",
+        "url": "https://indieweb.org/",
+        "gradient": "linear-gradient(180deg, #ffdcc4 0%, #fb923c 52%, #ea580c 100%)"
       }
     ]
   },
@@ -266,16 +366,19 @@
     "adoptionLabel": "🐣 Pokémon Orphanage",
     "stats": [
       {
+        "key": "hunger",
         "label": "Hunger",
         "value": 85,
         "className": ""
       },
       {
+        "key": "love",
         "label": "Love",
         "value": 100,
         "className": "love-fill"
       },
       {
+        "key": "energy",
         "label": "Energy",
         "value": 90,
         "className": "energy-fill"
@@ -341,6 +444,52 @@
       {
         "a": "Do you like this music?",
         "b": "Takeshi Abo slaps, not gonna lie."
+      }
+    ],
+    "staticNpcs": [
+      {
+        "id": "jennie",
+        "name": "Ruby Jennie",
+        "src": "/jennie-ruby-npc.png",
+        "className": "static-npc-jennie",
+        "dialogue": [
+          "Ruby mode online.",
+          "This glass UI is cute.",
+          "The whole crew is here."
+        ]
+      },
+      {
+        "id": "rose",
+        "name": "Rosé",
+        "src": "/rose-npc.png",
+        "className": "static-npc-rose",
+        "dialogue": [
+          "Welcome to the webring.",
+          "I found the music panel.",
+          "Jennie picked the red theme."
+        ]
+      },
+      {
+        "id": "jisoo",
+        "name": "Earthquake Jisoo",
+        "src": "/jisoo-earthquake-npc.png",
+        "className": "static-npc-jisoo",
+        "dialogue": [
+          "Tiny earthquake warning.",
+          "The pixels are shaking.",
+          "Stay balanced."
+        ]
+      },
+      {
+        "id": "lisa",
+        "name": "Rockstar Lisa",
+        "src": "/lisa-rockstar-npc.png",
+        "className": "static-npc-lisa",
+        "dialogue": [
+          "Rockstar mode.",
+          "White boots, loud energy.",
+          "Turn the volume up."
+        ]
       }
     ]
   }

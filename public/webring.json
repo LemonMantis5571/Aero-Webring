@@ -1,0 +1,76 @@
+{
+  "name": "Aero Webring",
+  "tagline": "A Frutiger Aero & small-web ring for glossy personal sites, digital gardens, and nostalgic shrines.",
+  "homepage": "https://lemonwebring.xyz",
+  "repo": "https://github.com/LemonMantis5571/Aero-Webring",
+  "widgetUrl": "https://lemonwebring.xyz/webring-widget.js",
+  "badgeUrl": "https://lemonwebring.xyz/webring-badge-88x31.svg",
+  "members": [
+    {
+      "slug": "lemonmantis",
+      "name": "LemonMantis5571",
+      "owner": "Leonel Guerrero",
+      "url": "https://lemonwebring.xyz",
+      "description": "Frutiger Aero Windows 7 desktop neocity with Pokémon sprites, Touhou NPCs, and glossy glass UI.",
+      "tags": ["Aero", "Portfolio", "Shrine"],
+      "accent": "#4b97ff",
+      "badge": "/webring-badge-88x31.svg",
+      "rss": ""
+    },
+    {
+      "slug": "lemonmantis-dev",
+      "name": "lemonmantis.dev",
+      "owner": "Leonel Guerrero",
+      "url": "https://www.lemonmantis.dev",
+      "description": "Web Artisan portfolio — TypeScript, React, Python, and open-source craft.",
+      "tags": ["Portfolio", "Dev"],
+      "accent": "#2db87e",
+      "badge": "",
+      "rss": ""
+    },
+    {
+      "slug": "frutiger-aero-archive",
+      "name": "Frutiger Aero Archive",
+      "owner": "Community Archive",
+      "url": "https://frutigeraeroarchive.org",
+      "description": "Preserving 2000s glossy tech aesthetics, wallpapers, icons, and web artifacts.",
+      "tags": ["Aero", "Archive"],
+      "accent": "#38bdf8",
+      "badge": "",
+      "rss": ""
+    },
+    {
+      "slug": "melonland",
+      "name": "MelonLand Forum",
+      "owner": "MelonKing & Friends",
+      "url": "https://forum.melonland.net",
+      "description": "Small-web hub for creative personal sites, surf clubs, and handmade web revival.",
+      "tags": ["Community", "Retro"],
+      "accent": "#34d399",
+      "badge": "",
+      "rss": ""
+    },
+    {
+      "slug": "nekoweb",
+      "name": "Nekoweb",
+      "owner": "Nekoweb Community",
+      "url": "https://nekoweb.org",
+      "description": "Independent static host packed with handmade CSS shrines, art pages, and webrings.",
+      "tags": ["Community", "IndieWeb"],
+      "accent": "#60a5fa",
+      "badge": "",
+      "rss": ""
+    },
+    {
+      "slug": "neocities",
+      "name": "Neocities",
+      "owner": "Neocities Community",
+      "url": "https://neocities.org",
+      "description": "Bring back the creative, personal web — thousands of hand-coded sites and 88×31 walls.",
+      "tags": ["Community", "IndieWeb"],
+      "accent": "#f59e0b",
+      "badge": "",
+      "rss": ""
+    }
+  ]
+}
