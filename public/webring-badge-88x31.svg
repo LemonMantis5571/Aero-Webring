@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" role="img" aria-label="Aero Webring 88x31 Badge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8be9ff"/>
+      <stop offset="48%" stop-color="#2fa4e7"/>
+      <stop offset="52%" stop-color="#1479c9"/>
+      <stop offset="100%" stop-color="#19b6a8"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#b4ffde"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </radialGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="87" height="30" rx="5" fill="url(#bg)" stroke="#0d4f7c" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="85" height="28" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.75"/>
+  <path d="M2 5.5C2 3.2 3.8 2 6 2H82C84.2 2 86 3.2 86 5.5V14.5C64 17.5 24 17.5 2 14.5V5.5Z" fill="url(#gloss)"/>
+  <circle cx="15" cy="15.5" r="8" fill="url(#orb)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>
+  <ellipse cx="12.5" cy="12" rx="3" ry="1.7" fill="#ffffff" fill-opacity="0.9" transform="rotate(-24 12.5 12)"/>
+  <text x="27" y="14.5" font-family="Verdana, Segoe UI, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff" letter-spacing="0.5" style="paint-order:stroke;stroke:#083b5e;stroke-width:1.6px;stroke-linejoin:round;">AERO</text>
+  <text x="27" y="24.5" font-family="Verdana, Segoe UI, sans-serif" font-size="7.5" font-weight="700" fill="#d9fff5" letter-spacing="0.8" style="paint-order:stroke;stroke:#083b5e;stroke-width:1.4px;stroke-linejoin:round;">WEBRING</text>
+</svg>

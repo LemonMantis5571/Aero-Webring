@@ -2524,3 +2524,813 @@ html body .window.no-window-glare .title-bar {
   ) !important;
   background-attachment: scroll !important;
 }
+
+
+/* ============================================
+   UPGRADED WEBRING, DESKTOP TOOLS & WIDGETS
+   ============================================ */
+
+/* ── Topbar Desktop Tools (Wallpaper + Lite Mode + Clock) ── */
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topbar-tool-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0d4162;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.topbar-tool-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: 0 4px 12px rgba(24, 91, 149, 0.18);
+}
+
+.topbar-tool-btn.active {
+  background: linear-gradient(180deg, rgba(225, 255, 241, 0.92), rgba(164, 244, 212, 0.84));
+  border-color: rgba(74, 165, 138, 0.72);
+  color: #0b4a3d;
+}
+
+/* ── Window Maximized State ── */
+.window-maximized {
+  grid-column: 1 / -1 !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 0 0 2px rgba(139, 218, 255, 0.65),
+    0 24px 55px rgba(10, 45, 80, 0.32) !important;
+}
+
+/* ── Windows 7 Taskbar for Minimized Windows ── */
+.aero-taskbar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(96vw, 960px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(25, 92, 146, 0.74) 0%, rgba(12, 54, 92, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 12px 32px rgba(5, 28, 52, 0.42);
+  backdrop-filter: blur(18px) saturate(1.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+}
+
+.aero-taskbar-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #99f3ff 42%, #1d8cf8 76%, #0d4b8c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 10px rgba(125, 216, 255, 0.8);
+}
+
+.aero-taskbar-items {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.aero-taskbar-items::-webkit-scrollbar {
+  display: none;
+}
+
+.aero-taskbar-pill {
+  all: unset;
+  box-sizing: border-box;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(180, 232, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #f3fbff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.aero-taskbar-pill:hover {
+  background: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.aero-taskbar-restore {
+  all: unset;
+  box-sizing: border-box;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(225, 255, 241, 0.92), rgba(164, 244, 212, 0.85));
+  color: #093b5e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── No-JS Webring Teleport Banner ── */
+.webring-teleport-banner {
+  width: min(1200px, 100%);
+  margin: 0 auto 14px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(206, 244, 255, 0.82));
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(10, 45, 80, 0.2);
+  color: #093756;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 20;
+}
+
+.webring-teleport-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── About /now Micro-Status Box ── */
+.about-status-box {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(214, 246, 255, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.about-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.about-status-mood {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b4a6f;
+}
+
+.about-status-time {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #3f7391;
+}
+
+.about-status-text {
+  margin: 0 !important;
+  font-size: 0.84rem;
+  color: #164460;
+}
+
+/* ── Music Player Seek & Volume Controls ── */
+.music-seek-row,
+.music-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 240px;
+}
+
+.music-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #14496b;
+  min-width: 30px;
+  text-align: center;
+}
+
+.music-slider {
+  flex: 1;
+  accent-color: #1e88e5;
+  cursor: pointer;
+  height: 6px;
+}
+
+.music-mute-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+/* ── Dedicated webring.exe Window ── */
+.webring-window {
+  animation: float-in 700ms ease both;
+  animation-delay: 340ms;
+}
+
+.webring-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.webring-surf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(206, 244, 255, 0.36));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.webring-surf-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  flex: 1;
+}
+
+.webring-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(91, 148, 198, 0.45);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0b4166;
+}
+
+.webring-live-orb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #34d399 55%, #059669);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+.webring-tagline {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #1c4c6b;
+  font-weight: 500;
+}
+
+.webring-surf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.webring-nav-btn {
+  min-height: 34px !important;
+  padding: 0 14px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Tabs */
+.webring-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 10px;
+}
+
+.webring-tab {
+  all: unset;
+  box-sizing: border-box;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #164869;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.webring-tab:hover {
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.webring-tab.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(188, 236, 255, 0.9));
+  border-color: rgba(72, 141, 194, 0.75);
+  color: #072f4a;
+  box-shadow: 0 4px 12px rgba(31, 108, 168, 0.16);
+}
+
+/* Directory Filters */
+.webring-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.webring-tag-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.webring-tag-pill {
+  all: unset;
+  box-sizing: border-box;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #134a6e;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.webring-tag-pill.active,
+.webring-tag-pill:hover {
+  background: linear-gradient(180deg, rgba(225, 255, 241, 0.94), rgba(176, 250, 221, 0.88));
+  border-color: rgba(74, 165, 138, 0.7);
+}
+
+.webring-search,
+.webring-input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 148, 198, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  color: #0b3a58;
+  font-size: 0.84rem;
+  outline: none;
+  min-width: 200px;
+}
+
+.webring-search:focus,
+.webring-input:focus {
+  border-color: #2684d4;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 3px rgba(127, 214, 255, 0.35);
+}
+
+.webring-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.webring-member-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #0d4162;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(235, 249, 255, 0.36));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 16px rgba(15, 76, 128, 0.08);
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.webring-member-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(215, 245, 255, 0.58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 24px rgba(15, 76, 128, 0.16);
+}
+
+.webring-member-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.webring-member-headings {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.webring-member-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #083350;
+}
+
+.webring-member-owner {
+  font-size: 0.74rem;
+  color: #3d6d8a;
+  font-weight: 600;
+}
+
+.webring-member-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #3d6d8a;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.webring-member-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #1d4e6d;
+  flex: 1;
+}
+
+.webring-member-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.webring-member-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.webring-mini-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(91, 148, 198, 0.35);
+  color: #0f4c73;
+}
+
+.webring-member-badge {
+  border-radius: 4px;
+  display: block;
+}
+
+.webring-empty,
+.webring-error {
+  margin: 6px 0;
+  font-size: 0.86rem;
+  color: #164460;
+}
+
+/* Embed Customizer Tab */
+.webring-embed-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.webring-embed-controls {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.webring-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.webring-control-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #164c70;
+}
+
+.webring-segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  flex-wrap: wrap;
+}
+
+.webring-segmented button {
+  all: unset;
+  box-sizing: border-box;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #14486a;
+  cursor: pointer;
+}
+
+.webring-segmented button.active {
+  background: linear-gradient(180deg, #ffffff, #d5f2ff);
+  color: #072f4a;
+  box-shadow: 0 2px 6px rgba(15, 76, 128, 0.16);
+}
+
+.webring-preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 60%),
+    rgba(255, 255, 255, 0.28);
+  border: 1px dashed rgba(56, 134, 189, 0.55);
+}
+
+.webring-preview-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #215778;
+}
+
+.webring-nojs-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(91, 148, 198, 0.45);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.webring-nojs-preview a {
+  color: #0a5899;
+  text-decoration: none;
+}
+
+.webring-nojs-preview a:hover {
+  text-decoration: underline;
+}
+
+.webring-code-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.webring-code-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 148, 198, 0.55);
+  background: rgba(255, 255, 255, 0.78);
+  color: #082f49;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* Join Tab */
+.webring-join-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.webring-join-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: #113f5e;
+  font-weight: 500;
+}
+
+.webring-join-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.webring-join-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.webring-join-fields .webring-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.webring-input-full {
+  grid-column: 1 / -1;
+}
+
+.webring-join-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── 88×31 Glossy Button Wall ── */
+.button-wall {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.aero-88x31-link {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 5px;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.aero-88x31-link:hover,
+.aero-88x31-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.06);
+}
+
+.aero-88x31-badge {
+  width: 88px;
+  height: 31px;
+  border-radius: 5px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid rgba(9, 55, 86, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -10px 10px rgba(0, 35, 65, 0.14),
+    0 2px 5px rgba(10, 45, 80, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.aero-88x31-badge::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px 48% 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08));
+  border-radius: 4px 4px 10px 10px;
+  pointer-events: none;
+}
+
+.aero-88x31-main {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(5, 30, 50, 0.78);
+  line-height: 1.05;
+  z-index: 1;
+}
+
+.aero-88x31-sub {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #eafff8;
+  text-shadow: 0 1px 1px rgba(5, 30, 50, 0.72);
+  line-height: 1.05;
+  z-index: 1;
+}
+
+.links-badge-preview {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* ── Interactive Virtual Pet Actions ── */
+.pet-stat-val {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #164869;
+  min-width: 32px;
+  text-align: right;
+}
+
+.pet-mood-toast {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 168, 92, 0.65);
+  color: #7c2d12;
+  font-size: 0.74rem;
+  font-weight: 700;
+  animation: bubble-pop 0.3s ease both;
+}
+
+.pet-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pet-action-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0d4162;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(206, 244, 255, 0.82));
+  border: 1px solid rgba(91, 148, 198, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 8px rgba(15, 76, 128, 0.12);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.pet-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 14px rgba(15, 76, 128, 0.2);
+}
+
+.pet-action-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive Adjustments for New Webring & Desktop Features ── */
+@media (max-width: 760px) {
+  .webring-join-builder {
+    grid-template-columns: 1fr;
+  }
+
+  .webring-join-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .webring-search {
+    width: 100%;
+  }
+
+  .topbar-tools {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .aero-taskbar {
+    bottom: 8px;
+    padding: 6px 10px;
+  }
+}

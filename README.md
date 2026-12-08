@@ -1,18 +1,25 @@
 # Aero-Webring
 
-A React + Vite Frutiger Aero personal site template built on top of `7.css`.
+A React + Vite Frutiger Aero personal site & **working small-web webring hub** built on top of `7.css`.
 
-This repo is meant to be easy to fork. Most of the editable content now lives in a single JSON file, so people can swap in their own text, links, Pokémon, NPC lines, guestbook URL, pet info, and music source without digging through the React components.
+This repo is meant to be easy to fork and easy to join. Site content lives in [`src/siteData.json`](src/siteData.json), and the live webring member registry lives in [`public/webring.json`](public/webring.json).
 
 ## Features
 
-- Frutiger Aero / Windows 7-inspired UI with `7.css`
-- Floating bubbles and animated desktop NPCs
-- Customizable hero, about, projects, links, guestbook, and pet panels
-- Pokémon sprite showcase powered by PokéAPI image URLs
-- Background music player
-- Mobile-responsive layout
-- JSON-driven site content
+- **Working Webring Engine (`webring.exe`)**:
+  - Central [`public/webring.json`](public/webring.json) member registry with tag filters & search
+  - Live `← Prev`, `🎲 Random`, and `Next →` ring surfing
+  - Zero-dependency Shadow DOM Web Component ([`public/webring-widget.js`](public/webring-widget.js) → `<aero-webring>`) with `aqua`, `glass`, and `compact` themes
+  - No-JS static redirect routes (`?ring=prev|next|random&from=<slug>`) for CSP/JS-restricted hosts
+  - Custom glossy `88×31` SVG badge ([`public/webring-badge-88x31.svg`](public/webring-badge-88x31.svg)) & 88×31 Button Wall
+  - GitHub PR onboarding template (`.github/PULL_REQUEST_TEMPLATE.md`) + automated weekly link-health GitHub Action (`.github/workflows/webring-check.yml`)
+- **Interactive Frutiger Aero Desktop**:
+  - Functional Windows 7 Minimize, Maximize, and Close buttons with a floating bottom Aero Taskbar for restoring minimized windows
+  - Topbar Wallpaper Switcher (`wallpaper1.jpg` / `wallpaper2.jpg`) & **Lite Mode** toggle (pauses bubbles, sunbeams, marquees, and roaming NPCs)
+  - `/now` micro-status box inside `about_me.txt`
+  - Multi-track music player (`now_playing.wma`) with seek bar, volume slider, and mute toggle
+  - Interactive virtual pet (`pet_adopt.exe` — Meneito) with Feed / Pet / Play actions persisted in `localStorage`
+  - Pokémon sprite showcase powered by PokéAPI & JSON-driven desktop/static NPCs
 
 ## Getting Started
 
@@ -23,44 +30,48 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-## Customize Your Site
+## Join the Webring
 
-### Edit one file
+1. Fork this repository on GitHub.
+2. Add your site entry to [`public/webring.json`](public/webring.json) with a unique lowercase `slug`.
+3. Validate locally with `npm run check:webring`.
+4. Embed one of the snippets below on your site, then open a Pull Request!
 
-Most content is driven by [`src/siteData.json`](src/siteData.json).
+### Embed the Shadow DOM Widget
 
-That file controls:
+```html
+<script src="https://lemonwebring.xyz/webring-widget.js" defer></script>
+<aero-webring site="your-slug" theme="aqua"></aero-webring>
+```
 
-- branding and hero text
-- nav links
-- about card text and avatar URL
-- music labels and audio source
-- project cards
-- Pokémon team
-- links and webring badge code
-- guestbook URL and copy
-- pet data
-- NPC sprite paths and dialogue lines
-- marquee ticker text
+### Embed the 88×31 Badge
 
-### Swap assets
+```html
+<a href="https://lemonwebring.xyz/#webring" target="_blank" rel="noopener">
+  <img src="https://lemonwebring.xyz/webring-badge-88x31.svg" alt="Aero Webring" width="88" height="31" />
+</a>
+```
 
-The app still uses files from `public/` for visual/audio assets. Replace them with your own while keeping the same filenames, or update the JSON/markup to point elsewhere.
+### Pure HTML (No JS) Ring Links
 
-Common assets:
-
-- `public/LEASE.mp3`
-- `public/byakuren.gif`
-- `public/mokou.gif`
-- `public/wallpaper1.jpg`
-- `public/favicon.svg`
+```html
+<nav aria-label="Aero Webring">
+  <a href="https://lemonwebring.xyz/?ring=prev&from=your-slug">← Prev</a> |
+  <a href="https://lemonwebring.xyz/#webring">Aero Webring</a> |
+  <a href="https://lemonwebring.xyz/?ring=random&from=your-slug">🎲 Random</a> |
+  <a href="https://lemonwebring.xyz/?ring=next&from=your-slug">Next →</a>
+</nav>
+```
 
 ## Project Structure
 
-- [`src/App.jsx`](src/App.jsx): app layout and component behavior
-- [`src/siteData.json`](src/siteData.json): editable site content
-- [`src/App.css`](src/App.css): component styling
-- [`src/index.css`](src/index.css): global styling and background
+- [`public/webring.json`](public/webring.json): central webring member list
+- [`public/webring-widget.js`](public/webring-widget.js): standalone Shadow DOM `<aero-webring>` embed widget
+- [`public/webring-badge-88x31.svg`](public/webring-badge-88x31.svg): glossy 88×31 Aero Webring badge
+- [`src/components/WebringWindow.jsx`](src/components/WebringWindow.jsx): interactive `webring.exe` directory, embed customizer, and PR builder
+- [`src/App.jsx`](src/App.jsx): desktop layout, window controls, pet, music player, and `?ring=` redirect handler
+- [`src/siteData.json`](src/siteData.json): editable personal site content & NPCs
+- [`scripts/check-webring.mjs`](scripts/check-webring.mjs): schema & live reachability validator
 
 ## Scripts
 
@@ -68,6 +79,5 @@ Common assets:
 npm run dev
 npm run build
 npm run lint
+npm run check:webring
 ```
-
-
