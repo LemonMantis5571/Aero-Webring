@@ -162,9 +162,30 @@ export function WebringWindow({
           {config.windowTitle}
         </div>
         <div className="title-bar-controls">
-          <button type="button" aria-label="Minimize" onClick={onMinimize} />
-          <button type="button" aria-label="Maximize" onClick={onMaximize} />
-          <button type="button" aria-label="Close" onClick={onClose} />
+          <button
+            type="button"
+            aria-label="Minimize"
+            onClick={(e) => {
+              e.currentTarget.blur()
+              onMinimize()
+            }}
+          />
+          <button
+            type="button"
+            aria-label="Maximize"
+            onClick={(e) => {
+              e.currentTarget.blur()
+              onMaximize()
+            }}
+          />
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={(e) => {
+              e.currentTarget.blur()
+              onClose()
+            }}
+          />
         </div>
       </div>
 

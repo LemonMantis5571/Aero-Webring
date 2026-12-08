@@ -50,6 +50,28 @@ function normalizeUrl(input) {
     .replace(/\/+$/, '')
 }
 
+/* ── Isolated Topbar Clock (avoids re-rendering whole desktop every second) ── */
+function ClockWidget() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div className="clock-widget">
+      <span className="clock-icon">🕐</span>
+      <span>
+        {now.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+        })}
+      </span>
+    </div>
+  )
+}
+
 /* ── Reusable Windows 7 Title Bar ── */
 function WindowTitleBar({ title, titleId, onMinimize, onMaximize, onClose }) {
   return (
@@ -58,9 +80,30 @@ function WindowTitleBar({ title, titleId, onMinimize, onMaximize, onClose }) {
         {title}
       </div>
       <div className="title-bar-controls">
-        <button type="button" aria-label="Minimize" onClick={onMinimize} />
-        <button type="button" aria-label="Maximize" onClick={onMaximize} />
-        <button type="button" aria-label="Close" onClick={onClose} />
+        <button
+          type="button"
+          aria-label="Minimize"
+          onClick={(e) => {
+            e.currentTarget.blur()
+            onMinimize()
+          }}
+        />
+        <button
+          type="button"
+          aria-label="Maximize"
+          onClick={(e) => {
+            e.currentTarget.blur()
+            onMaximize()
+          }}
+        />
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={(e) => {
+            e.currentTarget.blur()
+            onClose()
+          }}
+        />
       </div>
     </div>
   )
@@ -321,7 +364,7 @@ function StaticPageNpcs({ liteMode }) {
 
 /* ── Main App ── */
 function App() {
-  const [currentTime, setCurrentTime] = useState(new Date())
+  const [todayLabel] = useState(() => new Date().toLocaleDateString())
 
   // Desktop preferences: Wallpaper & Lite Mode
   const wallpapers = useMemo(
@@ -402,12 +445,6 @@ function App() {
 
   const currentTrack = playlist[trackIndex] || playlist[0]
   const currentWallpaper = wallpapers[wallpaperIdx] || wallpapers[0]
-
-  // Clock tick
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   // Sync wallpaper CSS variable
   useEffect(() => {
@@ -702,15 +739,7 @@ function App() {
           >
             {liteMode ? '⚡ Lite' : '✨ Full'}
           </button>
-          <div className="clock-widget">
-            <span className="clock-icon">🕐</span>
-            <span>
-              {currentTime.toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
-            </span>
-          </div>
+          <ClockWidget />
         </div>
       </header>
 
@@ -775,7 +804,7 @@ function App() {
               </div>
             </div>
             <div className="status-bar">
-              <p className="status-bar-field">🌤️ {currentTime.toLocaleDateString()}</p>
+              <p className="status-bar-field">🌤️ {todayLabel}</p>
               <p className="status-bar-field">
                 🎵{' '}
                 {isPlaying
@@ -1288,11 +1317,13 @@ function App() {
                     <div className="pet-info">
                       <h3 className="pet-name">{siteData.pet.name}</h3>
                       <p className="pet-species">{siteData.pet.species}</p>
-                      {petMoodMsg && (
-                        <span className="pet-mood-toast" role="status">
-                          {petMoodMsg}
-                        </span>
-                      )}
+                      <div className="pet-mood-slot">
+                        {petMoodMsg && (
+                          <span className="pet-mood-toast" role="status">
+                            {petMoodMsg}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 
